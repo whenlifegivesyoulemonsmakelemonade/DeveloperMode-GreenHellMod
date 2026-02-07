@@ -2,7 +2,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class DeveloperMode : Mod
+public class QoL_Tools : Mod
 {
     public static string bundleName = "misc";
     public static string prefabName = "Platform";
@@ -13,7 +13,7 @@ public class DeveloperMode : Mod
 
     public IEnumerator Start()
     {
-        Debug.Log("DeveloperMode: Initiating");
+        Debug.Log("QoL Tools: Initiating");
         AssetBundleCreateRequest request = AssetBundle.LoadFromMemoryAsync(GetEmbeddedFileBytes(bundlePath));
         yield return request;
         bundle = request.assetBundle;
@@ -28,15 +28,15 @@ public class DeveloperMode : Mod
             Debug.Log("AssetBundle ✔️ loaded '" + bundlePath + "'");
         }
 
-        Debug.Log("DevoloperMode: loaded");
+        Debug.Log("QoL Tools: loaded");
     }
 
     public void OnModUnload()
     {
         Destroy(obj);
-        Debug.Log("DeveloperMode: removed Objects");
+        Debug.Log("QoL Tools: removed Objects");
         bundle.Unload(true);
-        Debug.Log("DeveloperMode: unloaded");
+        Debug.Log("QoL Tools: unloaded");
     }
 
     [ConsoleCommand("Platform", "spawns a Platform in the sky in front of you and TP's you on top")]
